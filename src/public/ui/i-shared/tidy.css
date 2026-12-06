@@ -1,0 +1,52 @@
+/* A Cats World · tidy-up 21 Nov 2026: no overlapping buttons, one panel at a time. */
+/* Shop pill: sits left of the camera + eye buttons on wide screens, and under them on phones. */
+#shopPill{position:fixed;z-index:30;top:calc(max(16px, env(safe-area-inset-top)) + (var(--menu) - 40px) / 2);right:calc(16px + 2 * var(--menu) + 20px);
+  height:40px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;font:800 14px Nunito,system-ui,sans-serif;text-decoration:none;color:#fff;
+  background:linear-gradient(180deg,#ef9db9,#e58aa8);border:1px solid #ffd0e2;box-shadow:0 8px 22px #e58aa866,inset 0 1px 0 #ffffff88;
+  transition:opacity .2s ease,transform .2s ease;-webkit-tap-highlight-color:transparent}
+#shopPill:hover{transform:translateY(-2px)}
+@media (max-width:760px){
+  #shopPill{top:calc(max(16px, env(safe-area-inset-top)) + var(--menu) + 10px);right:16px;height:36px;padding:0 16px;font-size:13px}
+}
+/* While any menu, sheet or panel is open, the Shop pill and the help note step aside so nothing overlaps. */
+body.bub-on #shopPill, body.m-open #shopPill, body.view-on #shopPill, body.cin #shopPill, body.fp #shopPill, body.ride #shopPill,
+body.bub-on #cwb, body.m-open #cwb, body.view-on #cwb, body.pick-on #cwb, body.cin #cwb, body.fp #cwb{opacity:0;visibility:hidden;pointer-events:none}
+/* On phones the open menu covers the top bar: hide the camera and eye so they can't sit on top of it. */
+@media (max-width:760px){
+  body.bub-on #snapBtn, body.bub-on #viewBtn{opacity:0;visibility:hidden;pointer-events:none}
+}
+/* Mid widths: the menu arc can reach the centred logo, so the logo steps aside while the menu or a sheet is open. */
+@media (max-width:1100px){ body.bub-on .brand, body.m-open .brand{opacity:0; pointer-events:none} }
+
+/* Five menu bubbles while the Cats' Purse is hidden (22 Nov 2026): the even five-step arc on desktop; 3 + 2 under the Menu on phones. */
+#bubbles.n5 button:nth-child(1){--x:318px; --y:33px}
+#bubbles.n5 button:nth-child(2){--x:285px; --y:145px}
+#bubbles.n5 button:nth-child(3){--x:214px; --y:238px}
+#bubbles.n5 button:nth-child(4){--x:115px; --y:299px}
+#bubbles.n5 button:nth-child(5){--x:-2px;  --y:320px}
+@media (max-width:760px){
+  #bubbles.n5 button:nth-child(1){--x:0; --y:calc(var(--menu) + var(--gap))}
+  #bubbles.n5 button:nth-child(2){--x:calc(var(--bubble) + var(--gap)); --y:calc(var(--menu) + var(--gap))}
+  #bubbles.n5 button:nth-child(3){--x:calc(2 * (var(--bubble) + var(--gap))); --y:calc(var(--menu) + var(--gap))}
+  #bubbles.n5 button:nth-child(4){--x:calc(.5 * (var(--bubble) + var(--gap))); --y:calc(var(--menu) + 2 * var(--gap) + var(--bubble))}
+  #bubbles.n5 button:nth-child(5){--x:calc(1.5 * (var(--bubble) + var(--gap))); --y:calc(var(--menu) + 2 * var(--gap) + var(--bubble))}
+}
+/* Town cat cards: an odd last number tile spans the row so no gap is left (22 Nov 2026). */
+.cwc .s2g>.pn:last-child:nth-child(odd){grid-column:1/-1}
+.cwc .cwc-glass{margin-top:10px}.cwc .cwc-glass .gp{padding:12px 12px 10px}
+
+/* Six menu bubbles, including Letter (28 Nov 2026). */
+#bubbles.n6 button:nth-child(1){--x:377px; --y:33px}
+#bubbles.n6 button:nth-child(2){--x:350px; --y:142px}
+#bubbles.n6 button:nth-child(3){--x:293px; --y:239px}
+#bubbles.n6 button:nth-child(4){--x:210px; --y:315px}
+#bubbles.n6 button:nth-child(5){--x:109px; --y:363px; transition-delay:.22s}
+#bubbles.n6 button:nth-child(6){--x:-2px;  --y:380px; transition-delay:.27s}
+@media (max-width:760px){
+  #bubbles.n6 button:nth-child(1){--x:0; --y:calc(var(--menu) + var(--gap))}
+  #bubbles.n6 button:nth-child(2){--x:calc(var(--bubble) + var(--gap)); --y:calc(var(--menu) + var(--gap))}
+  #bubbles.n6 button:nth-child(3){--x:calc(2 * (var(--bubble) + var(--gap))); --y:calc(var(--menu) + var(--gap))}
+  #bubbles.n6 button:nth-child(4){--x:0; --y:calc(var(--menu) + 2 * var(--gap) + var(--bubble))}
+  #bubbles.n6 button:nth-child(5){--x:calc(var(--bubble) + var(--gap)); --y:calc(var(--menu) + 2 * var(--gap) + var(--bubble))}
+  #bubbles.n6 button:nth-child(6){--x:calc(2 * (var(--bubble) + var(--gap))); --y:calc(var(--menu) + 2 * var(--gap) + var(--bubble))}
+}

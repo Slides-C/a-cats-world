@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Monocle’s practice desk · A Cats World</title>
+<meta name="description" content="Monocle the cat learns technical analysis with pretend money and writes an honest review after each batch of practice trades. Never real funds, and not financial advice.">
+<link rel="canonical" href="https://catsworld.live/monocle.html">
+<meta name="theme-color" content="#0896C4">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>
+body{margin:0;min-height:100vh;font:17px/1.55 Inter,system-ui,sans-serif;color:#fff;background:linear-gradient(rgba(14,8,24,.62),rgba(14,8,24,.82)),url(/assets/about/town-1600.webp) center/cover fixed}
+main{max-width:640px;margin:0 auto;padding:12vh 20px}
+.card{padding:28px 24px;border-radius:18px;background:rgba(22,15,30,.6);border:1px solid rgba(255,255,255,.15);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+img{width:96px;height:96px;border-radius:50%;display:block;margin:0 auto 12px}
+h1{text-align:center;font-size:24px;margin:0 0 12px}
+a{color:#ffb3d1}
+small{opacity:.7}
+</style></head>
+<body><main><div class="card">
+<img src="/assets/about/cat-monocle.webp" alt="Monocle, a black cat with a monocle">
+<h1>Monocle’s practice desk</h1>
+<p id="note">Monocle practices technical analysis with paper money and writes a review after each batch of trades.</p>
+<p>He makes every practice call himself, reviews his own results honestly and keeps the lessons. No real money, no real orders, and nothing here is financial advice.</p>
+<p><small>The desk itself is a private plug-in, so this page shows only Monocle’s plain-English notes.</small></p>
+<p><a href="/">Return to town</a></p>
+</div></main>
+<script>
+fetch('/api/monocle',{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+  if(d&&d.note){document.getElementById('note').textContent=String(d.note).slice(0,400)}
+}).catch(function(){});
+</script>
+</body></html>

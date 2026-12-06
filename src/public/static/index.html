@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Static’s stream kits: neon OBS screens, Twitch panels and overlays · A Cats World</title>
+<meta name="description" content="Static cuts the GTA 6 clips you just watched. He also makes neon stream screens, Twitch panels and overlays for OBS and Streamlabs. Instant download, priced in US$.">
+<link rel="canonical" href="https://catsworld.live/static/">
+<meta name="theme-color" content="#0896C4">
+<link rel="icon" href="/favicon.ico?v=logo2" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg?v=logo2">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=logo2">
+<meta property="og:type" content="website"><meta property="og:site_name" content="A Cats World">
+<meta property="og:title" content="Static’s stream kits · A Cats World">
+<meta property="og:description" content="Neon stream screens, Twitch panels and overlays from Static, the cat who cuts the GTA 6 clips. Instant download, US$.">
+<meta property="og:url" content="https://catsworld.live/static/"><meta property="og:image" content="https://catsworld.live/assets/og/cat-static.png">
+<meta property="og:locale" content="en_US"><meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Static’s stream kits · A Cats World"><meta name="twitter:image" content="https://catsworld.live/assets/og/cat-static.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap">
+<style>
+:root{--teal:#0896C4;--teal-d:#066f93;--accent:#e58aa8;--ink:#5a4356;--mute:#7a6378;--line:#f0d4e6;--neon:#22d3ee;--violet:#8b5cf6;--r:22px;
+--font:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--glass:linear-gradient(145deg,rgba(255,255,255,.86),rgba(255,255,255,.70));--sh:0 10px 30px rgba(120,60,100,.14)}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font:400 16px/1.55 var(--font);color:var(--ink);background:linear-gradient(180deg,#fffafd 0%,#f8eef6 55%,#efe6f4 100%);min-height:100vh}
+img{max-width:100%;display:block}a{color:var(--teal-d)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:10;padding:max(10px,env(safe-area-inset-top)) 0 10px;background:rgba(255,250,253,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #f0d4e680}
+.top .wrap{display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink);font-weight:800;font-size:15px;padding:4px 14px 4px 4px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.brand img{width:32px;height:32px;border-radius:50%}
+.top nav{margin-left:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;font:800 14px var(--font);text-decoration:none;color:var(--ink);background:#fff;border:1px solid var(--line);box-shadow:0 4px 12px rgba(201,160,184,.2);transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(201,160,184,.35)}
+.btn.main{background:linear-gradient(180deg,#14a8d6,var(--teal));color:#fff;border-color:#bfeee9}
+.btn.pink{background:linear-gradient(180deg,#ef9db9,var(--accent));color:#fff;border-color:#ffd0e2}
+.btn:focus-visible{outline:3px solid var(--teal-d);outline-offset:2px}
+.hero{margin:14px 0 0;padding:22px 18px;border-radius:28px;color:#fff;background:radial-gradient(120% 90% at 85% 0%,#8b5cf6 0%,rgba(139,92,246,0) 55%),radial-gradient(90% 80% at 0% 100%,#0896C4 0%,rgba(8,150,196,0) 60%),#1b1640;box-shadow:0 24px 60px rgba(60,30,90,.35);display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.hero .av{width:96px;height:96px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 4px rgba(34,211,238,.45),0 10px 24px rgba(0,0,0,.35);background:#1b1640}
+.eyebrow{display:inline-block;font:900 11px var(--font);letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
+.hero h1{margin:8px 0 6px;font:900 clamp(26px,6vw,40px)/1.08 var(--font);letter-spacing:-.01em}
+.hero p{margin:0;color:#e9e4ff;max-width:600px}
+.hero .btns{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.hero .btns .btn{flex:1 1 180px}
+.sec{margin:26px 2px 10px;font:900 20px var(--font);color:var(--ink)}
+.sub{margin:-6px 2px 14px;color:var(--mute);font-size:14.5px}
+.kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.kit{background:var(--glass);border:1.5px solid #fff;border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.kit img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:#f3e4f0}
+.kin{padding:14px 14px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.kin h3{margin:0;font:800 16.5px/1.28 var(--font);color:var(--ink)}
+.kin p{margin:0;font-size:13.5px;color:var(--mute)}
+.krow{margin-top:auto;padding-top:8px;display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.krow .btn:only-child{grid-column:1/-1}
+.free{margin:22px 0 0;padding:18px;border-radius:var(--r);background:var(--glass);border:1.5px solid #fff;box-shadow:var(--sh);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.free h2{margin:0;font:900 18px var(--font)}.free p{margin:4px 0 0;color:var(--mute);font-size:14.5px;max-width:560px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{background:var(--glass);border:1.5px solid #fff;border-radius:18px;padding:14px 14px 14px 52px;position:relative;box-shadow:var(--sh);font-size:14.5px;counter-increment:s}
+.steps li::before{content:counter(s);position:absolute;left:14px;top:14px;width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font:900 14px/26px var(--font);text-align:center}
+.steps b{display:block;color:var(--ink)}
+footer{margin:28px 0 0;padding:18px 0 max(24px,env(safe-area-inset-bottom));color:var(--mute);font-size:14px;text-align:center}
+footer a{margin:0 6px;font-weight:700}
+@media(max-width:600px){.hero{grid-template-columns:72px 1fr;padding:18px 16px}.hero .av{width:72px;height:72px}
+.kits{grid-template-columns:1fr;gap:12px}.kit{display:grid;grid-template-columns:96px 1fr;column-gap:12px;padding:12px}
+.kit img{width:96px;height:96px;border-radius:14px;border:1.5px solid #fff;grid-row:1/3}.kit .kin{display:contents}
+.kin h3{grid-column:2;grid-row:1;align-self:end;font-size:15.5px}.kin p{grid-column:2;grid-row:2;margin-top:4px}
+.kit .krow{grid-column:1/-1;padding-top:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="/" aria-label="A Cats World home"><img src="/assets/logo-32.png?v=logo2" alt="" width="32" height="32"><span>A Cats World</span></a>
+<nav aria-label="Main"><a class="btn" href="/shop/?cat=static">All of Static’s shop</a></nav></div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="h1">
+<img class="av" src="/assets/about/cat-static.webp?v=5" alt="Static, the neon DJ cat who cuts the GTA 6 clips" width="96" height="96" fetchpriority="high">
+<div><span class="eyebrow">From the GTA 6 clips</span><h1 id="h1">Static’s stream kits</h1>
+<p>Hi, I’m Static. I cut the GTA 6 clips you just watched. Between clips I make neon stream screens, Twitch panels and overlays. Drop them into OBS or Streamlabs and go live. Instant download, priced in US$.</p></div>
+<div class="btns"><a class="btn main" href="#kits">See the stream kits</a><a class="btn pink" href="/free?utm_source=static&amp;utm_medium=clip&amp;utm_campaign=static" data-free>Get a free sampler</a></div>
+</section>
+<h2 class="sec" id="kits">Stream kits and more</h2>
+<p class="sub">8 downloads, all made by Static. Prices in US dollars on Gumroad; Etsy shows your local currency at checkout.</p>
+<div class="kits">
+<article class="kit"><img src="/assets/shop/caqbw.webp?v=1795921206" alt="Cover of Neon Cat Twitch Panel and Chat Border Kit for Variety Streamers, a digital download by Static" width="640" height="640" decoding="async" fetchpriority="high"><div class="kin"><h3>Neon Cat Twitch Panel and Chat Border Kit for Variety Streamers</h3><p>12 panels, 5 blank panels and 3 chat borders (PNG)</p><div class="krow"><a class="btn main" href="https://example.gumroad.com/l/caqbw?utm_source=catsworld&amp;utm_medium=static_page&amp;utm_campaign=static" target="_blank" rel="noopener" data-utm>Gumroad US$7</a><a class="btn" href="https://www.etsy.com/" target="_blank" rel="noopener" data-utm>Etsy</a></div></div></article>
+<article class="kit"><img src="/assets/shop/qrqlcw.webp?v=1795876821" alt="Cover of Neon Cat Starting Soon, Ending and Offline Screens for OBS Streamers, a digital download by Static" width="640" height="640" decoding="async"><div class="kin"><h3>Neon Cat Starting Soon, Ending and Offline Screens for OBS Streamers</h3><p>8 PNGs, 1920x1080 + vertical 1080x1920</p><div class="krow"><a class="btn main" href="https://example.gumroad.com/l/qrqlcw?utm_source=catsworld&amp;utm_medium=static_page&amp;utm_campaign=static" target="_blank" rel="noopener" data-utm>Gumroad US$8</a><a class="btn" href="https://www.etsy.com/" target="_blank" rel="noopener" data-utm>Etsy</a></div></div></article>
+<article class="kit"><img src="/assets/shop/vyygm.webp?v=1795861219" alt="Cover of Neon Cat BRB &amp; Reconnecting Scene Pack for IRL Streamers, a digital download by Static" width="640" height="640" decoding="async" loading="lazy"><div class="kin"><h3>Neon Cat BRB &amp; Reconnecting Scene Pack for IRL Streamers</h3><p>15 PNG overlays, 1920x1080 + vertical 1080x1920</p><div class="krow"><a class="btn main" href="https://example.gumroad.com/l/vyygm?utm_source=catsworld&amp;utm_medium=static_page&amp;utm_campaign=static" target="_blank" rel="noopener" data-utm>Gumroad US$8</a><a class="btn" href="https://www.etsy.com/" target="_blank" rel="noopener" data-utm>Etsy</a></div></div></article>
+<article class="kit"><img src="/assets/shop/beat-sync-reel-vault.webp?v=1795839797" alt="Cover of Beat-Sync Highlight Reel Vault, a digital download by Static" width="640" height="640" decoding="async" loading="lazy"><div class="kin"><h3>Beat-Sync Highlight Reel Vault</h3><p>15 editable Canva video templates</p><div class="krow"><a class="btn main" href="https://example.gumroad.com/l/beat-sync-reel-vault?utm_source=catsworld&amp;utm_medium=static_page&amp;utm_campaign=static" target="_blank" rel="noopener" data-utm>Gumroad US$12</a><a class="btn" href="https://www.etsy.com/" target="_blank" rel="noopener" data-utm>Etsy</a></div></div></article>
+<article class="kit"><img src="/assets/shop/dmosbe.webp?v=1" alt="Cover of Neon Cat DJ Streamer Overlay Kit, a digital download by Static" width="640" height="640" decoding="async" loading="lazy"><div class="kin"><h3>Neon Cat DJ Streamer Overlay Kit</h3><p>19 widescreen stream overlays (16:9)</p><div class="krow"><a class="btn main" href="https://example.gumroad.com/l/dmosbe?utm_source=catsworld&amp;utm_medium=static_page&amp;utm_campaign=static" target="_blank" rel="noopener" data-utm>Gumroad US$9</a><a class="btn" href="https://www.etsy.com/" target="_blank" rel="noopener" data-utm>Etsy</a></div></div></article>
+<article class="kit"><img src="/assets/shop/fgbjup.webp?v=1" alt="Cover of Neon Cat DJ Stream Overlay Bundle, a digital download by Static" width="640" height="640" decoding="async" loading="lazy"><div class="kin"><h3>Neon Cat DJ Stream Overlay Bundle</h3><p>12 vertical stream overlays, 6 neon backgrounds and a how-to guide</p><div class="krow"><a class="btn main" href="https://example.gumroad.com/l/fgbjup?utm_source=catsworld&amp;utm_medium=static_page&amp;utm_campaign=static" target="_blank" rel="noopener" data-utm>Gumroad US$12</a><a class="btn" href="https://www.etsy.com/" target="_blank" rel="noopener" data-utm>Etsy</a></div></div></article>
+<article class="kit"><img src="/assets/shop/qaqmh.webp?v=1" alt="Cover of Neon Cat DJ Reaction Clip Templates, a digital download by Static" width="640" height="640" decoding="async" loading="lazy"><div class="kin"><h3>Neon Cat DJ Reaction Clip Templates</h3><p>10 vertical overlay templates for TikTok, Reels and Shorts</p><div class="krow"><a class="btn main" href="https://example.gumroad.com/l/qaqmh?utm_source=catsworld&amp;utm_medium=static_page&amp;utm_campaign=static" target="_blank" rel="noopener" data-utm>Gumroad US$9</a><a class="btn" href="https://www.etsy.com/" target="_blank" rel="noopener" data-utm>Etsy</a></div></div></article>
+<article class="kit"><img src="/assets/shop/acrmdl.webp?v=1" alt="Cover of Neon DJ Cat Town Poster Pack, a digital download by Static" width="640" height="640" decoding="async" loading="lazy"><div class="kin"><h3>Neon DJ Cat Town Poster Pack</h3><p>8 printable neon posters</p><div class="krow"><a class="btn main" href="https://example.gumroad.com/l/acrmdl?utm_source=catsworld&amp;utm_medium=static_page&amp;utm_campaign=static" target="_blank" rel="noopener" data-utm>Gumroad US$7</a><a class="btn" href="https://www.etsy.com/" target="_blank" rel="noopener" data-utm>Etsy</a></div></div></article>
+</div>
+<section class="free"><div><h2>Not sure yet? Try a free sampler</h2><p>Grab a free download from the cats first and see the quality for yourself.</p></div>
+<a class="btn pink" href="/free?utm_source=static&amp;utm_medium=clip&amp;utm_campaign=static" data-free>Get it free</a></section>
+<h2 class="sec">How it works</h2>
+<ol class="steps"><li><b>Download</b>Your files arrive straight after checkout.</li><li><b>Add to OBS or Streamlabs</b>Add each one as an image source or scene.</li><li><b>Go live</b>Starting, BRB and offline screens are ready to use.</li></ol>
+</main>
+<footer><a href="/clips.html">Static’s clips</a>·<a href="/cat/static/">Meet Static</a>·<a href="/shop/">The cats’ shop</a>·<a href="/">A Cats World</a></footer>
+<script>(function(){var q=location.search,m=q.match(/[?&]utm_source=([a-z0-9_-]{1,24})/i);if(!m)return;var s=m[1].toLowerCase();
+document.querySelectorAll('[data-free]').forEach(function(a){a.href=a.getAttribute('href').replace(/utm_source=[^&]*/,'utm_source='+s)});
+document.querySelectorAll('[data-utm]').forEach(function(a){a.href=a.href.replace(/utm_source=[^&]*/,'utm_source='+s)})})()</script>
+<!-- generated by /opt/cattown/server/static_page_sync.py from /shop/ at 2026-11-29 23:47 UTC -->
+</body></html>

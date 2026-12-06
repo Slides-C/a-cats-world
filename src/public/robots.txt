@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /ui/
+Disallow: /proto/
+Disallow: /classic/
+
+Sitemap: https://catsworld.live/sitemap.xml

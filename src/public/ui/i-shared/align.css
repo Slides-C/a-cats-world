@@ -1,0 +1,56 @@
+/* A Cats World · shared alignment layer for the sub-pages (dashboard, Monocle, live feed, clips, Buzz, shop, about).
+   Added 22 Nov 2026. Loaded last, so it only evens out sizes and spacing; colors and layout stay the same. */
+:root{
+  --cw-max:1240px; --cw-gut:14px; --cw-gap:16px; --cw-gap-s:10px;
+  --cw-r:22px; --cw-r2:16px; --cw-pad:16px;
+  --cw-h1:34px; --cw-h2:22px; --cw-h3:16px; --cw-body:15px; --cw-small:12.5px;
+  --cw-kpi:24px; --cw-btn-h:36px;
+  --r:var(--cw-r); --r2:var(--cw-r2);
+}
+@media(min-width:900px){:root{--cw-pad:18px;--cw-gut:24px}}
+@media(max-width:560px){:root{--cw-h1:28px;--cw-h2:20px;--cw-kpi:21px;--cw-gap:12px;--cw-pad:14px}}
+/* one page width for every page, so the top bar and tabs line up when you move between pages */
+.wrap{max-width:var(--cw-max)!important;padding-left:var(--cw-gut)!important;padding-right:var(--cw-gut)!important}
+/* buttons: one height and shape */
+.pillbtn{min-height:var(--cw-btn-h);padding:0 16px;font-size:13px;line-height:1;border-radius:999px;box-sizing:border-box}
+.tabs{gap:8px;padding:14px 0 4px}
+/* hero banner */
+.hero{border-radius:var(--cw-r)!important;margin-top:12px!important}
+.hero.sm{padding:22px var(--cw-pad)!important}
+.hero h1,.hero.sm h1{font-size:var(--cw-h1)!important;line-height:1.08!important}
+.hero p{font-size:var(--cw-body)!important}
+/* cards: one radius, padding and gap */
+.pcard,.card:not(.prod),.cc{border-radius:var(--cw-r)!important;padding:var(--cw-pad)!important}
+.prod{border-radius:var(--cw-r)!important}
+.pcard{margin-top:var(--cw-gap)!important}
+.pcard>h2,.card>h2,.pcard .hh{font-size:var(--cw-h2)!important;line-height:1.2!important;margin:0 0 10px!important}
+.cc h2{font-size:20px!important}
+.g2{gap:0 var(--cw-gap)!important;align-items:stretch}
+.g2>.pcard{display:flex;flex-direction:column;min-width:0}
+/* number tiles (Monocle, dashboard): same size everywhere */
+.kp,.sum{gap:var(--cw-gap-s)!important}
+.kp>div,.sum>div{border-radius:var(--cw-r2)!important;padding:12px 14px!important;display:flex;flex-direction:column;justify-content:center;min-height:84px;box-sizing:border-box}
+.kp b,.sum b{font-size:var(--cw-kpi)!important;line-height:1.15!important}
+.kp>div{align-items:center;text-align:center}
+@media(max-width:759px){.kp{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kp>div:last-child:nth-child(odd){grid-column:1/-1}}
+/* lists and placeholders */
+ul.ls li{border-radius:14px}
+.ph{border-radius:14px}
+/* dashboard cards: equal heights, links pinned to the bottom */
+.cards{gap:var(--cw-gap)!important;align-items:stretch}
+.cc{height:100%;box-sizing:border-box}
+.cc details{margin-top:auto}
+.cc .ch .bars{min-height:150px}
+/* shop: equal card heights, buttons lined up along the bottom */
+.prod{height:100%}
+.prod .in{flex:1;display:flex;flex-direction:column;padding:12px 0 0!important}
+.prod .in .row{margin-top:auto;padding-top:6px}
+.prod .in .row .pillbtn{flex:1 1 auto}
+.prod h2{font-size:17px!important;line-height:1.25}
+.grid{gap:var(--cw-gap)!important}
+/* footer */
+footer .links{gap:8px}
+@media(max-width:420px){.pillbtn{padding:0 13px}}
+
+/* Round 3 (28 Nov 2026): the paw-print texture in subpage heroes stays as a still pattern; the endless drift is gone. */
+.hero .paws{animation:none!important}

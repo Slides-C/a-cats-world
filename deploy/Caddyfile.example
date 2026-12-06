@@ -1,0 +1,95 @@
+# A Cats World — reverse proxy for cattown on 127.0.0.1:8080
+# Replace catsworld.live with your own domain.
+
+www.catsworld.live {
+	redir https://catsworld.live{uri} permanent
+}
+
+catsworld.live {
+	# 2026-11-22 privacy-safe visit counts: no IP, port, cookies, headers or full user agent is ever written.
+	# Only time, method, path (no query string), status, size, referrer host and a bot/browser flag. Kept 14 days.
+	log_append referer_host {http.request.header.Referer}
+	log_append agent {http.request.header.User-Agent}
+	# 2026-11-28 channel tags: only the three utm_* values are recorded (never the rest of the query string, no IP)
+	log_append utm_source {http.request.uri.query.utm_source}
+	log_append utm_medium {http.request.uri.query.utm_medium}
+	log_append utm_campaign {http.request.uri.query.utm_campaign}
+	log {
+		output file /var/log/caddy/catsworld-access.log {
+			roll_size 5MiB
+			roll_keep 14
+			roll_keep_for 336h
+			roll_local_time
+		}
+		format filter {
+			wrap json
+			fields {
+				request>remote_ip delete
+				request>remote_port delete
+				request>client_ip delete
+				request>headers delete
+				request>tls delete
+				resp_headers delete
+				user_id delete
+				request>uri regexp \?.*$ ""
+				referer_host regexp ^[a-zA-Z]+://([^/:?#]+).*$ ${1}
+				agent multi_regexp {
+					regexp (?i)^.*(bot|crawl|spider|slurp|curl|python|wget|headless|preview|fetch|http|scan|monitor|go-|java|axios|node).*$ zzBOTzz
+					regexp ^(.*?)(zzBOTzz)?$ ${2}
+				}
+			}
+		}
+	}
+	header {
+		Strict-Transport-Security "max-age=15552000"
+		X-Content-Type-Options nosniff
+	}
+	@seofiles path /sitemap.xml /site.webmanifest
+	handle @seofiles {
+		root * /opt/cattown/seo
+		header Cache-Control "public, max-age=3600"
+		header /site.webmanifest Content-Type application/manifest+json
+		header /sitemap.xml Content-Type application/xml
+		file_server
+	}
+	@static {
+		path /ui/* /assets/*
+		not query v=*
+	}
+	header @static >Cache-Control "public, max-age=600"
+	# 2026-11-28 auditfix: versioned files (?v=...) can be cached for a day
+	@versioned {
+		path /ui/* /assets/*
+		query v=*
+	}
+	header @versioned >Cache-Control "public, max-age=86400"
+	@fonts path *.ttf *.woff2
+	header @fonts Cache-Control "public, max-age=604800"
+
+	handle {
+		encode zstd gzip
+		reverse_proxy 127.0.0.1:8080 {
+			# 2026-11-28 auditfix: show the styled 404 page instead of plain-text "not found" (API 404s are JSON and pass through)
+			@notfound {
+				status 404
+				header Content-Type text/plain*
+			}
+			handle_response @notfound {
+				root * /opt/cattown/public
+				rewrite * /404.html
+				file_server {
+					status 404
+				}
+			}
+			# WebSocket and SSE/streaming passthrough
+			flush_interval -1
+			header_up X-Forwarded-Host {host}
+			header_up X-Real-IP {remote_host}
+			transport http {
+				read_timeout 0
+				write_timeout 0
+				dial_timeout 5s
+			}
+		}
+	}
+}

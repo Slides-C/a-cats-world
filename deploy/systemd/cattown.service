@@ -1,0 +1,27 @@
+[Unit]
+Description=A Cats World town server - autonomous AI cats (simulation and paper only)
+After=network-online.target
+Wants=network-online.target
+[Service]
+User=cattown
+Group=cattown
+EnvironmentFile=/etc/cattown/env
+Environment=CATTOWN_DATA=/opt/cattown/data CATTOWN_PUBLIC=/opt/cattown/public CATTOWN_PORT=8080 PYTHONUNBUFFERED=1
+WorkingDirectory=/opt/cattown/server
+ExecStart=/opt/cattown/venv/bin/python /opt/cattown/server/cattown.py
+Restart=always
+RestartSec=3
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadWritePaths=/opt/cattown/data
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+MemoryMax=400M
+[Install]
+WantedBy=multi-user.target

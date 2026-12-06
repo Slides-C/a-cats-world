@@ -1,0 +1,44 @@
+# secrets and settings
+.env
+*.env
+!.env.example
+env
+/etc/
+secrets/
+*.pem
+*.key
+id_rsa*
+*.cookies
+cookies*.txt
+*.token
+.token
+.ping_secret
+*_secret*
+*credentials*
+wallets*.json
+*keypair*.json
+
+# runtime data and dumps
+data/
+src/data/
+**/data/
+!src/public/data/.keep
+state/
+*.jsonl
+*.log
+logs/
+backups/
+*.bak*
+*.orig
+
+# builds, caches, envs
+__pycache__/
+*.pyc
+venv/
+.venv/
+cache/
+node_modules/
+*.whl
+*.mp4
+work/
+out/

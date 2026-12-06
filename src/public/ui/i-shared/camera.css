@@ -1,0 +1,31 @@
+/* A Cats World · camera polish (Nov 28, 2026). Loaded after chrome.css.
+   One camera mode at a time: only the active option looks selected. Touch screens keep no "stuck" hover. */
+@media (hover:none), (pointer:coarse){
+  #avatars button:hover:not(.on) img{transform:none;filter:saturate(1.2) contrast(1.06);box-shadow:0 0 0 2px #ffd6e6,0 0 0 4px #fff8fc}
+  #avatars button:hover:not(.on) span{display:none}
+  #cinBar button:hover:not(.on){background:transparent;color:var(--ink)}
+  #viewBox button:hover:not(.on){color:var(--ink);box-shadow:0 10px 24px #c9a0b855,inset 0 1px 0 #fff,inset 0 -8px 16px #e58aa814}
+  #viewBtn:hover,#snapBtn:hover{color:var(--ink)}
+  body.view-on #viewBtn,body.cin #viewBtn,body.fp #viewBtn,#viewBtn.on{color:#fff}
+}
+#avatars button:focus{outline:none}
+#avatars button:focus-visible img{outline:2px solid #e58aa8;outline-offset:3px}
+#cinBar button:focus{outline:none}#cinBar button:focus-visible{outline:2px solid #e58aa8;outline-offset:2px}
+#viewBox button:focus:not(:focus-visible){outline:none}
+/* the camera bar and the "seeing through" tag sit where the avatar name pops up, so hide that name while they show */
+body.cin #avatars button span, body.ride #avatars button span{display:none!important}
+/* camera bar: one tidy row; on phones it scrolls sideways instead of stacking */
+#cinBar{flex-wrap:nowrap;gap:4px;padding:5px;border-radius:999px}
+#cinBar button{white-space:nowrap;padding:8px 12px;transition:background .18s ease,color .18s ease}
+#cinBar button[data-auto]{margin-left:4px}
+@media (max-width:760px){
+  #cinBar{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:5px;border-radius:20px;width:min(calc(100vw - 24px),360px);max-width:none}
+  body.cin #cinBar{display:grid}
+  #cinBar button{padding:9px 4px;font-size:11px;text-align:center}
+  #cinBar button[data-auto]{margin-left:0}
+}
+/* ride mode: exit button and tag stack cleanly above the avatar row */
+body.ride #rideTag{bottom:calc(max(16px, env(safe-area-inset-bottom)) + 84px)}
+@media (max-width:760px){
+  body.ride #rideTag{bottom:calc(max(12px, env(safe-area-inset-bottom)) + 72px)}
+}
